@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+npm-debug.log*
+.DS_Store
+
+# Herramientas locales (no forman parte del sitio)
+.claude/
+.agents/
+docs/legacy/

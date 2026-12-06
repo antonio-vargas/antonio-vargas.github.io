@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* El modo oscuro se controla con la clase .dark en <html> (oscuro por defecto). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-border: spin-border 6s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes spin-border {
+    to {
+      --border-angle: 360deg;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f7fb;
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-strong: #ffffff;
+  --fg: #0b0d14;
+  --muted: #474c5c; /* 8.4:1 sobre --bg */
+  --subtle: #5d6273; /* 5.9:1 sobre --bg */
+  --line: rgb(15 23 42 / 0.09);
+  --line-strong: rgb(15 23 42 / 0.16);
+  --accent: #2f5bea; /* azul */
+  --accent-2: #7c3aed; /* violeta */
+  --accent-fg: #ffffff;
+  --success: #047857;
+  --danger: #b91c1c;
+  --grid: rgb(15 23 42 / 0.05);
+  --glow: rgb(79 70 229 / 0.14);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #07080d;
+  --surface: rgb(20 22 32 / 0.72);
+  --surface-strong: #10121a;
+  --fg: #eef0f6;
+  --muted: #a9aec0; /* 9:1 sobre --bg */
+  --subtle: #8c92a6; /* 6.2:1 sobre --bg */
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --accent: #6b8cff;
+  --accent-2: #a78bfa;
+  --accent-fg: #07080d;
+  --success: #34d399;
+  --danger: #f87171;
+  --grid: rgb(255 255 255 / 0.035);
+  --glow: rgb(99 102 241 / 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  /* Fondo: grid sutil con fundido radial + halo de acento arriba. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-accent {
+    background-image: linear-gradient(110deg, var(--accent), var(--accent-2));
+  }
+
+  /* Tarjeta glass con brillo que sigue al cursor (vars --mx/--my desde JS). */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  /* El desenfoque es caro de pintar: solo en pantallas grandes con puntero fino. */
+  @media (min-width: 1024px) and (hover: hover) {
+    .glass {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, -20%),
+      color-mix(in oklab, var(--accent) 70%, transparent),
+      color-mix(in oklab, var(--accent-2) 40%, transparent) 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, -20%), var(--glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .glass:hover::before,
+  .glass:hover::after,
+  .glass:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Borde con gradiente animado (tarjetas freelance). */
+  .border-animated {
+    position: relative;
+    isolation: isolate;
+  }
+  .border-animated::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--border-angle),
+      transparent 0deg,
+      var(--accent) 60deg,
+      var(--accent-2) 120deg,
+      transparent 200deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 1;
+    pointer-events: none;
+    --border-angle: 200deg;
+  }
+  /* Animar una propiedad registrada repinta cada frame: solo en desktop. */
+  @media (min-width: 1024px) and (hover: hover) {
+    .border-animated::before {
+      animation: var(--animate-spin-border);
+    }
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* Reveal: solo se oculta si hay JS (clase .js puesta por el script inline). */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  translate: 0 16px;
+}
+[data-reveal] {
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not([data-shown]) {
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .border-animated::before {
+    animation: none;
+    --border-angle: 45deg;
+  }
+}
