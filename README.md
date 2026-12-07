@@ -35,7 +35,7 @@ Otros comandos:
 
 Abre [`src/data/portfolio.ts`](src/data/portfolio.ts) y cambia textos, enlaces, habilidades, proyectos o experiencia. Los componentes leen todo de ahí.
 
-**Antes de publicar:** cambia `email` (en `site`) por tu email público; ahora tiene un valor de ejemplo.
+El email público está en `site.email`.
 
 Para imágenes en `public/`, usa la función `asset()` de [`src/lib/utils.ts`](src/lib/utils.ts) para que la ruta incluya el basePath:
 

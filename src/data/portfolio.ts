@@ -115,8 +115,7 @@ export const site = {
   initials: "AV",
   title: "Full Stack Engineer · Vue · React · TypeScript · NestJS",
   location: "Lima, Perú",
-  // TODO: reemplaza por tu email público (se muestra en el sitio).
-  email: "tu-email@ejemplo.com",
+  email: "antonioadolvv@gmail.com",
   description:
     "Software engineer con 9 años construyendo aplicaciones web escalables, desde micro-frontends fintech hasta plataformas SaaS B2B multi-tenant.",
   keywords: [
