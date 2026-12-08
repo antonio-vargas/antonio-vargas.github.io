@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Usa el entorno github-pages para poder leer sus secrets (p. ej. NEXT_PUBLIC_WEB3FORMS_KEY),
+    # que se incrustan en el build. Los secrets del repositorio también funcionan.
+    environment: github-pages
     steps:
       - uses: actions/checkout@v4
 

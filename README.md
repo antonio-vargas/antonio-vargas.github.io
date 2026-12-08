@@ -63,7 +63,7 @@ En el repositorio: **Settings → Secrets and variables → Actions**.
    - `NEXT_PUBLIC_BASE_PATH` (opcional): si no la defines, el workflow usa la ruta que asigna GitHub Pages (`""` para `<usuario>.github.io`, `/<repo>` para los demás). Defínela solo si usas un dominio propio (vacía o `/`) o algo distinto.
    - `NEXT_PUBLIC_SITE_URL` (opcional): por defecto `https://<host de Pages>`.
 2. Pestaña **Secrets → New repository secret**:
-   - `NEXT_PUBLIC_WEB3FORMS_KEY`: tu access key. (También se acepta como variable.)
+   - `NEXT_PUBLIC_WEB3FORMS_KEY`: tu access key. También funciona como secret del entorno `github-pages` (Settings → Environments) o como variable.
 
 ### Obtener la key de Web3Forms
 
